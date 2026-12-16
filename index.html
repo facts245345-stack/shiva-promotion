@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Edit & Interesting Facts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080810;color:white;font-family:Arial}
+header{background:#171326;padding:20px;text-align:center}
+header h1{font-size:22px;color:#c4a7ff;margin:0}
+header p{color:#aaa;font-size:13px}
+main{max-width:900px;margin:auto;padding:18px}
+h2{color:#d4baff}
+#videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#191827;border-radius:14px;overflow:hidden}
+iframe{width:100%;aspect-ratio:9/16;border:0}
+.info{padding:14px}
+.info h3{font-size:15px;min-height:38px}
+a{display:block;text-align:center;background:#7c3aed;color:white;text-decoration:none;padding:12px;border-radius:8px}
+.status{text-align:center;color:#aaa;padding:20px}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>ANIME EDIT & FACTS</h1>
+<p>Anime Edits • Interesting Facts • Latest Shorts</p>
+</header>
+<main>
+<h2>🔥 Latest Shorts</h2>
+<div id="videos" class="status">Loading videos...</div>
+</main>
+<footer>Thanks for visiting our channel ❤️</footer>
+<script>
+async function loadVideos(){
+const box=document.getElementById("videos");
+try{
+const response=await fetch("./shorts.json");
+if(!response.ok)throw Error("Videos unavailable");
+const data=await response.json();
+const videos=data.entries||[];
+box.className="";
+box.innerHTML="";
+if(!videos.length){
+box.textContent="No videos available yet.";
+return;
+}
+videos.forEach(video=>{
+const card=document.createElement("div");
+card.className="card";
+const frame=document.createElement("iframe");
+frame.src="https://www.youtube.com/embed/"+encodeURIComponent(video.id);
+frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+frame.allowFullscreen=true;
+const info=document.createElement("div");
+info.className="info";
+const title=document.createElement("h3");
+title.textContent=video.title;
+const link=document.createElement("a");
+link.href="https://www.youtube.com/shorts/"+encodeURIComponent(video.id);
+link.target="_blank";
+link.rel="noopener";
+link.textContent="Watch on YouTube";
+info.append(title,link);
+card.append(frame,info);
+box.append(card);
+});
+}catch(error){
+box.textContent="Unable to load videos. Please try again.";
+}
+}
+loadVideos();
+</script>
+</body>
+</html>
